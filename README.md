@@ -3,7 +3,7 @@
 A 3D space shooter for the browser: fly into the screen, dodge rocks, shoot ships, collect coins and beat the boss at the end
 of each sector.
 
-![The Halyard fires her laser at a squad of raiders above a blue planet](showcase/hero.jpg)
+![The Halyard fires her laser at three raiders above a blue planet](showcase/hero.jpg)
 
 ## [Play in the browser](https://koeniglukas.github.io/meridian-run/)
 
@@ -11,11 +11,11 @@ You need a desktop browser, a mouse and a keyboard. There is nothing to install.
 
 ## The game
 
-**Flight.** You see your ship from behind. With the mouse or the keys you place a circle, and the ship flies to it. Your shots go
-where the small gunsight points. Space has no side walls. You can boost, brake, roll out of the way and route power to weapons,
-shields or engines.
+**Flight.** You see your ship from behind. With the mouse you place a circle, and the ship flies to it. Your shots go where the
+small gunsight points. Hold a direction key and the ship steps aside while your aim stays on the target. Space has no side walls.
+You can boost, brake, roll out of the way and route power to weapons, shields or engines.
 
-![The Halyard banks into a turn above the planet, a row of coins ahead](showcase/flight.jpg)
+![The Halyard banks into a turn above the planet, towards the circle ahead of her](showcase/flight.jpg)
 
 **Cards.** After every wave you choose one of three cards: a new weapon, an upgrade, a perk or a curse. There are 8 weapons,
 26 perks and 11 curses. A curse makes something worse for the rest of the run and pays for it.
@@ -26,14 +26,18 @@ shields or engines.
 to foes, and two Drones fly beside you and fire. The others are Arc Pulse, Laser and Missiles, and from the second sector on
 Railgun and Plasma.
 
-**Two sectors.** The Outer Rim has 3 waves and ends with the Kestrel Gunship. The Asteroid Belt has 5 waves, an asteroid storm
-and laser gates, and ends with the Broodmother. She carries twelve eggs on her back: shoot them before they hatch.
+![Lightning from the Arc Caster hits an enemy ship, two others explode](showcase/arc-caster.jpg)
 
-![The Kestrel Gunship next to the Halyard](showcase/boss-gunship.jpg)
+**Two sectors.** The Outer Rim has 3 waves and ends with the Kestrel Gunship. The Asteroid Belt has 5 waves, an asteroid storm
+and laser gates, and ends with the Broodmother. In its third
+wave you fight a warship, the Nest Rock: shoot off its four turrets, then hit the open reactor, with an allied cruiser at your
+side. The Broodmother carries twelve eggs on her back: shoot them before they hatch.
+
+![The Kestrel Gunship breaks up in explosions in front of the Halyard](showcase/boss-gunship.jpg)
 
 ![The Halyard between large rocks in the asteroid storm](showcase/asteroid-storm.jpg)
 
-![The Halyard in front of a laser gate: a green net between four emitters, with one opening](showcase/laser-gate.jpg)
+![The Halyard heads for the opening of a laser gate, a green net of light](showcase/laser-gate.jpg)
 
 ![The Broodmother with glowing eggs on her back, her beam passes the Halyard](showcase/boss-broodmother.jpg)
 
@@ -46,18 +50,23 @@ answers. There are 8 of these encounters.
 Lane is always one of them and repairs 2 hull. Every other route has a gain and a risk, for example 45 % more coins and about a
 quarter more enemies.
 
-**Starbase.** Runs pay credits. You spend them on 8 permanent upgrades. Credits, upgrades and your best score are saved in your
-browser.
+![The star chart with the Main Lane, the Smugglers' Way and the Dust Veil](showcase/star-chart.jpg)
+
+**Starbase.** Runs pay credits. You spend them on 8 permanent upgrades and on new ships. Credits, upgrades, ships and your best
+score are saved in your browser.
 
 ![The starbase with its list of upgrades and prices](showcase/starbase.jpg)
 
 **Threat levels.** When you have finished both sectors once, you can choose a harder run at the ship select. There are 5 levels.
 Each one adds to those below it and pays another 20 % credits. Finishing a run at your highest level opens the next.
 
-**Two ships.** The Halyard has more hull and repairs herself a little. The Corposant has less hull and one more bomb, and all
-her weapons do 30 % more damage.
+**Five ships.** The Halyard and the Corposant are free. The Bulwark (300 credits), the Squall (400) and the Aerie (600) are
+bought once, with the credits you earn by playing. The Bulwark is slow and tough, the Squall fast with a shield that comes back
+quickly, and the Aerie fights with drones.
 
-![Ship select with the Corposant](showcase/ships.jpg)
+![Ship select on the Aerie, not yet bought, price 600 credits](showcase/ships.jpg)
+
+The ship select on the Aerie, before it is bought.
 
 **Sound.** Lightning, flak, drones, the Broodmother's beam and her hatching eggs each have their own new sound.
 
@@ -65,7 +74,8 @@ her weapons do 30 % more damage.
 
 | Action | Keys |
 |---|---|
-| Fly and aim | Mouse, W A S D or the arrow keys: place the circle, the ship flies to it |
+| Fly and aim | Mouse: place the circle, the ship flies to it |
+| Step aside | W A S D or the arrow keys: the ship dodges while you hold the key, your aim stays; let go and it glides back |
 | Fire | Left mouse button or Space |
 | Autofire on/off | F (on at the start; fires only when an enemy is in view) |
 | Boost | Shift |
@@ -77,8 +87,13 @@ her weapons do 30 % more damage.
 | New cards, when choosing a card | R |
 | Confirm / back | Enter / Backspace |
 
-These are the default controls, "Point and fly". Settings also offers "Classic": the mouse moves the crosshair, the ship stays
-under it, and a double tap left or right rolls too.
+These are the default controls, "Point and sidestep". You can also fly with the keys alone: until you move the mouse, they
+place the circle. If you fly with the keys alone, choose Point and fly in the settings. Settings offers four other ways to fly:
+
+- **Point and fly:** mouse and keys both move the circle.
+- **Target hold:** like Point and fly, but the guns stay on the enemy you pointed at.
+- **Keys fly, mouse aims:** the keys fly the ship, the mouse only moves the gunsight.
+- **Classic:** the mouse moves the crosshair, the ship stays under it, and a double tap left or right rolls too.
 
 Click into the game to capture the mouse. Fullscreen is in the game's settings.
 
