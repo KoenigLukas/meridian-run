@@ -12,7 +12,7 @@ You need a desktop browser, a mouse and a keyboard. There is nothing to install.
 ## The game
 
 **Flight.** You see your ship from behind. With the mouse you place a circle, and the ship flies to it. Your shots go where the
-small gunsight points. Hold a direction key and the ship steps aside while your aim stays on the target. Space has no side walls.
+small gunsight points. The direction keys move the same circle. Space has no side walls.
 You can boost, brake, roll out of the way and route power to weapons, shields or engines.
 
 ![The Halyard banks into a turn above the planet, towards the circle ahead of her](showcase/flight.jpg)
@@ -94,7 +94,7 @@ The ship select on the Aerie, before it is bought.
 | Action | Keys |
 |---|---|
 | Fly and aim | Mouse: place the circle, the ship flies to it |
-| Step aside | W A S D or the arrow keys: the ship dodges while you hold the key, your aim stays; let go and it glides back |
+| Fly with the keys | W A S D or the arrow keys move the same circle |
 | Fire | Left mouse button or Space |
 | Autofire on/off | F (on at the start; fires only when an enemy is in view) |
 | Boost | Shift |
@@ -106,10 +106,10 @@ The ship select on the Aerie, before it is bought.
 | New cards, when choosing a card | R |
 | Confirm / back | Enter / Backspace |
 
-These are the default controls, "Point and sidestep". You can also fly with the keys alone: until you move the mouse, they
-place the circle. If you fly with the keys alone, choose Point and fly in the settings. Settings offers four other ways to fly:
+These are the default controls, "Point and fly". You can fly with the mouse, with the keys alone, or with both. Settings offers
+four other ways to fly:
 
-- **Point and fly:** mouse and keys both move the circle.
+- **Point and sidestep:** the mouse places the circle; the keys push the ship aside while held, and your aim stays.
 - **Target hold:** like Point and fly, but the guns stay on the enemy you pointed at.
 - **Keys fly, mouse aims:** the keys fly the ship, the mouse only moves the gunsight.
 - **Classic:** the mouse moves the crosshair, the ship stays under it, and a double tap left or right rolls too.
