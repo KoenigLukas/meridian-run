@@ -28,10 +28,17 @@ Railgun and Plasma.
 
 ![Lightning from the Arc Caster hits an enemy ship, two others explode](showcase/arc-caster.jpg)
 
-**Two sectors.** The Outer Rim has 3 waves and ends with the Kestrel Gunship. The Asteroid Belt has 5 waves, an asteroid storm
-and laser gates, and ends with the Broodmother. In its third
-wave you fight a warship, the Nest Rock: shoot off its four turrets, then hit the open reactor, with an allied cruiser at your
-side. The Broodmother carries twelve eggs on her back: shoot them before they hatch.
+**Six sectors.** A run goes through the six in this order. The Outer Rim has 4 waves, every other sector 5. In every
+sector you fight a warship with an ally at your side, and from the second sector on a mini-boss too.
+
+1. **Outer Rim.** Pirates on the frontier. The boss is the Kestrel Gunship.
+2. **Asteroid Belt.** Rocks, an asteroid storm and laser gates. In the warship Nest Rock, shoot off the four turrets, then hit
+   the open reactor. The boss is the Broodmother: shoot the eggs on her back before they hatch.
+3. **Ion Nebula.** Crystal ships in charged gas, with ion storms and a gravity well. The boss is the Seraph Engine.
+4. **Dead Fleet.** Old wrecks, and the machines still cutting them up. The boss is the Foundry.
+5. **The Deep.** Below the last stars, with currents and spore pods. The boss is the Drowned Crown.
+6. **Last Light.** Every star ahead has gone out, and sun flares cross your way. The last boss is Eventide, and the run has an
+   ending.
 
 ![The Kestrel Gunship breaks up in explosions in front of the Halyard](showcase/boss-gunship.jpg)
 
@@ -41,24 +48,36 @@ side. The Broodmother carries twelve eggs on her back: shoot them before they ha
 
 ![The Broodmother with glowing eggs on her back, her beam passes the Halyard](showcase/boss-broodmother.jpg)
 
+![The Halyard in front of the Seraph Engine, a machine with six wings of violet crystal](showcase/boss-seraph.jpg)
+
+![The Halyard fires at the Foundry among the wrecks of the Dead Fleet](showcase/boss-foundry.jpg)
+
+![The Halyard fires into the eye of the Drowned Crown, rings of shots fly past](showcase/boss-crown.jpg)
+
+![The Halyard faces Eventide, a dark clockwork with glowing orange edges](showcase/boss-eventide.jpg)
+
 **Encounters.** Once in each sector, between two waves, somebody calls or something drifts by, and you choose one of two or three
 answers. There are 8 of these encounters.
 
 ![An encounter: the Burning Hauler asks for help, with three answers to choose from](showcase/encounter.jpg)
 
-**Star chart.** After the first boss you choose the way to the next sector. There are 6 routes, and three are offered. The Main
+**Star chart.** After each boss but the last you choose the way to the next sector. There are 6 routes, and three are offered. The Main
 Lane is always one of them and repairs 2 hull. Every other route has a gain and a risk, for example 45 % more coins and about a
 quarter more enemies.
 
 ![The star chart with the Main Lane, the Smugglers' Way and the Dust Veil](showcase/star-chart.jpg)
+
+**Continue a run.** The game keeps your run at the last star chart. "Continue run" on the title screen takes you back to
+it. If your ship is destroyed, the run is over.
 
 **Starbase.** Runs pay credits. You spend them on 8 permanent upgrades and on new ships. Credits, upgrades, ships and your best
 score are saved in your browser.
 
 ![The starbase with its list of upgrades and prices](showcase/starbase.jpg)
 
-**Threat levels.** When you have finished both sectors once, you can choose a harder run at the ship select. There are 5 levels.
-Each one adds to those below it and pays another 20 % credits. Finishing a run at your highest level opens the next.
+**Threat levels.** Beat the boss of the fifth sector, and you can choose a harder run at the ship select. There are 5
+levels. Each one adds to those below it and pays another 20 % credits. Beating that boss at your highest level opens the
+next.
 
 **Five ships.** The Halyard and the Corposant are free. The Bulwark (300 credits), the Squall (400) and the Aerie (600) are
 bought once, with the credits you earn by playing. The Bulwark is slow and tough, the Squall fast with a shield that comes back
@@ -102,8 +121,11 @@ Click into the game to capture the mouse. Fullscreen is in the game's settings.
 - This is an early test version. The game is tested in Microsoft Edge on Windows only, not in Chrome, Firefox or Safari.
 - Loading takes a while on a laptop with integrated graphics, and longest on the first visit.
 - On such a laptop the flight may stay below 60 frames per second.
-- Closing the tab during a run loses that run's credits. Quitting from the pause menu keeps them.
-- If the game is open in two tabs, the last one to save wins.
+- Closing the tab during a run loses what you did since the last star chart. Before the first star chart that is the whole
+  run, with its credits. Quitting from the pause menu keeps them.
+- The game runs in one tab at a time. Close every old tab of the game before you open this version: an old tab can
+  overwrite your saved progress.
+- The last two sectors are new. Their difficulty has so far only been judged by automatic test flights.
 - There is no touch or gamepad control.
 
 ## Licences

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 <title>Meridian Run</title>
-<meta name="build" content="70a1ba3">
+<meta name="build" content="61b0d20">
 <style>
 html, body { margin: 0; padding: 0; background: #02060E; overflow: hidden; touch-action: none; }
 #canvas { display: block; }
@@ -16,6 +16,9 @@ html, body { margin: 0; padding: 0; background: #02060E; overflow: hidden; touch
 #message h1 { margin: 0 0 .4em; font-size: 24px; font-weight: 600; color: #FFB000; }
 #message p { margin: 0 0 .5em; max-width: 46em; white-space: pre-line; }
 #message .detail { color: #8EC6EA; font-size: 15px; }
+#message button { margin: .3em 0 0; padding: .45em 1.5em; border: 0; border-radius: 14px 4px 14px 4px; background: #2FE0FF; color: #03101C; font: inherit; font-weight: 600; cursor: pointer; }
+#message button:hover { background: #F2FAFF; }
+#message button:focus-visible { outline: 2px solid #F2FAFF; outline-offset: 4px; }
 #slow { position: fixed; left: 0; right: 0; bottom: 4%; text-align: center; pointer-events: none; font: 18px/1.5 "Segoe UI", system-ui, sans-serif; color: #F2FAFF; }
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -133,6 +136,21 @@ const mrPage = window.mrPage = (function () {
 		shown: () => shown,                                                          // the game starts its own dial here
 		set: (v, s) => { value = Math.max(value, Math.min(1, v)); stage = s; },      // never goes back
 		done: () => { if (!failed) { gone = true; boot.remove(); } },
+		ask: (title, label, act) => {
+			const box = document.getElementById('message');
+			box.replaceChildren();
+			box.style.display = title ? 'block' : 'none';
+			stage = title ? '' : 'Downloading';
+			if (title) {
+				const h = document.createElement('h1'), b = document.createElement('button');
+				h.textContent = title;
+				b.textContent = label;
+				b.type = 'button';
+				b.addEventListener('click', act);
+				box.append(h, b);
+				b.focus();   // Enter and Space work at once
+			}
+		},
 		away: () => away,                                                            // ms this tab was hidden: no frames, so no time for the boot's deadlines
 		fail: (title, body, detail) => {
 			failed = true;
@@ -439,7 +457,47 @@ const mrPage = window.mrPage = (function () {
 </script>
 <script src="index.js" onerror="mrPage.fail('The game could not be loaded', 'Part of the game did not arrive. Check your connection and reload the page.', 'index.js')"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21315876,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+function mrOneTab(start) {
+	const NAME = 'meridian-run-save';
+	let started = false, waiting = null, release = null;
+	const go = () => {
+		if (started) { return null; }
+		started = true;
+		waiting = null;
+		mrPage.ask();
+		queueMicrotask(start);
+		return new Promise((done) => { release = done; });   // held until the page goes
+	};
+	const taken = () => {
+		if (started) { return; }
+		if (!waiting && !document.hidden) {   // starts by itself when the other tab closes; a hidden tab does not, it would take the place of a tab that reloads
+			waiting = new AbortController();
+			navigator.locks.request(NAME, { signal: waiting.signal }, go).catch(() => {});
+		}
+		setTimeout(() => {   // a page that is just going away may still hold it for a moment
+			if (!started && !document.querySelector('#message button')) {
+				console.log('TAB the game is open in another tab');
+				mrPage.ask('Meridian Run is already open in another tab.', 'Try again', () => location.reload());
+			}
+		}, 400);
+	};
+	const attempt = () => navigator.locks.request(NAME, { ifAvailable: true }, (lock) => lock ? go() : taken())
+		.catch((e) => { if (!started) { console.log('TAB no lock: ' + e); started = true; start(); } });
+	if (!navigator.locks) {
+		start();
+		return;
+	}
+	document.addEventListener('visibilitychange', () => {
+		if (started) { return; }
+		if (!document.hidden) { attempt(); } else if (waiting) { waiting.abort(); waiting = null; }
+	});
+	addEventListener('pagehide', (e) => { if (e.persisted && release) { release(); } });
+	addEventListener('pageshow', (e) => { if (e.persisted) { location.reload(); } });
+	attempt();
+}
+</script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26303488,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const GAME_ARGS = new URLSearchParams(window.location.search).getAll('args').join(' ').split(/\s+/).filter(Boolean);
 if (GAME_ARGS.length > 0) {
@@ -456,7 +514,7 @@ if (typeof Engine !== 'undefined') {
 					: 'Use a current Edge, Chrome or Firefox.', missing.join('\n'));
 			return;
 		}
-		new Engine(GODOT_CONFIG).startGame({
+		mrOneTab(() => new Engine(GODOT_CONFIG).startGame({
 			onProgress: (current, total) => {
 				if (current > 0 && total > 0) {
 					mrPage.set(DOWNLOAD * current / total, current < total ? 'Downloading' : 'Starting');
@@ -469,7 +527,7 @@ if (typeof Engine !== 'undefined') {
 		}, (err) => {
 			console.error(err);
 			mrPage.fail('The game could not be started', 'Check your connection and reload the page. If it happens again, another browser may help.', err && err.message ? err.message : String(err));
-		});
+		}));
 	}());
 }
 </script>
