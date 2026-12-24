@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 <title>Meridian Run</title>
-<meta name="build" content="8f46d36">
+<meta name="build" content="2b67d9e">
 <style>
 html, body { margin: 0; padding: 0; background: #02060E; overflow: hidden; touch-action: none; }
 #canvas { display: block; }
@@ -191,8 +191,9 @@ const mrPage = window.mrPage = (function () {
 </script>
 <script>
 (function () {
-	const st = window.mrShaders = { on: !/[?&]lazy=0(&|$)/.test(location.search), all: /[?&]shaderlog=1(&|$)/.test(location.search), warm: false, play: false, started: 0,
-		created: 0, compiled: 0, waited_ms: 0, in_play: 0, defaults_drawn: 0, failed: 0, pending: () => 0, background: () => {} };
+	const st = window.mrShaders = { on: !/[?&]lazy=0(&|$)/.test(location.search), all: /[?&]shaderlog=1(&|$)/.test(location.search), warm: false, sketching: false, play: false, started: 0,
+		created: 0, compiled: 0, waited_ms: 0, in_play: 0, defaults_drawn: 0, failed: 0, pending: () => 0, background: () => {}, sketch: () => {}, left_out: () => 0 };
+	let omitted = 0;
 	function slow() {
 		if (st.play || document.getElementById('slow')) { return; }
 		const e = document.createElement('p');
@@ -215,8 +216,6 @@ const mrPage = window.mrPage = (function () {
 	const waiting = new Map();      // program -> [context, what is kept for it], every program that is not compiled yet
 	const loose = new Map();        // shader -> context, not compiled yet
 	const background = new Map();   // program -> context, compiling in the background
-	const EARLY = /#define (USE_CUBEMAP_PASS|MODE_FILTER)\b/;   // drawn once and kept (a sky's cube map, its blur): never left out, but started early
-	let early = [];
 	let held = null, parallel = null, said = '', off = false;   // held: the program in use while it is not compiled yet
 	setInterval(() => {
 		const s = `SHADERS created ${st.created}, compiled ${st.compiled}, waited ${Math.round(st.waited_ms)} ms, in play ${st.in_play}, defaults drawn ${st.defaults_drawn}, failed ${st.failed}`;
@@ -240,7 +239,7 @@ const mrPage = window.mrPage = (function () {
 			+ ' | ' + [...new Set(src.match(/\bm_\w+/g) || [])].slice(0, 9).join(' ');
 	}
 	const is_default = (src) => src.includes('SceneDataBlock') && !/#define (DISABLE_LIGHTMAP|USE_LIGHTMAP|USE_LIGHTMAP_CAPTURE)\b/.test(src.slice(0, src.indexOf('precision highp')));
-	function finish(gl, p) {
+	function finish(gl, p, taken) {
 		const w = p.mrWait, t = performance.now();
 		if (!w.started) { start(gl, p); }
 		background.delete(p);
@@ -272,9 +271,10 @@ const mrPage = window.mrPage = (function () {
 		waiting.delete(p);
 		const ms = performance.now() - t;
 		st.waited_ms += ms;
-		st.in_play += st.play ? 1 : 0;
-		if (st.play || st.all) {
-			console.log(`SHADERS compiled ${st.play ? 'in play' : 'at boot'}, ${Math.round(ms)} ms: ` + label(gl, shaders));
+		const late = st.play && !taken;
+		st.in_play += late ? 1 : 0;
+		if (late || st.all) {
+			console.log(`SHADERS compiled ${late ? 'in play' : 'at boot'}, ${Math.round(ms)} ms: ` + label(gl, shaders));
 		}
 	}
 	function ready(gl) {
@@ -284,13 +284,16 @@ const mrPage = window.mrPage = (function () {
 			if (parallel) {
 				if (!w.started) {
 					const src = sources(gl, O.getAttachedShaders.call(gl, p) || []);
-					if (src.includes('SceneDataBlock') || (src.includes('AT_HALF_RES_PASS') && !/#define USE_CUBEMAP_PASS\b/.test(src))) {
+					w.spare = src.includes('SceneDataBlock') || (src.includes('AT_HALF_RES_PASS') && !/#define USE_CUBEMAP_PASS\b/.test(src));
+					if (w.spare || (st.sketching && !src.includes('canvas_data'))) {
 						st.started++;
 						background.set(p, gl);
 						start(gl, p);
+						omitted++;
 						return false;
 					}
-				} else if (background.has(p) && !O.getProgramParameter.call(gl, p, DONE)) {
+				} else if (background.has(p) && (w.spare || st.sketching) && !O.getProgramParameter.call(gl, p, DONE)) {
+					omitted++;
 					return false;
 				}
 			}
@@ -299,18 +302,20 @@ const mrPage = window.mrPage = (function () {
 		return true;
 	}
 
-	st.background = (on) => {
-		st.warm = on;
-		if (on) {
-			for (const [p, gl] of early) { if (p.mrWait && !p.mrWait.started) { start(gl, p); } }
-			early = [];
-		}
+	st.background = (on) => { st.warm = on; };
+	st.sketch = (on) => { st.sketching = on; };
+	st.left_out = () => {
+		const n = omitted + [...background.keys()].filter((p) => !p.mrWait.spare).length;
+		omitted = 0;
+		return n;
 	};
 	st.pending = () => {
+		const t = performance.now();
 		for (const [p, gl] of [...background]) {
-			if (!st.warm || O.getProgramParameter.call(gl, p, DONE)) {
+			if (st.play && performance.now() - t > 4) { break; }   // the title is on the screen
+			if (O.getProgramParameter.call(gl, p, DONE)) {
 				const used = O.getParameter.call(gl, 0x8B8D), h = held;   // CURRENT_PROGRAM
-				finish(gl, p);
+				finish(gl, p, true);
 				O.useProgram.call(gl, used);
 				held = h === p ? null : h;
 				if (h === p) { O.useProgram.call(gl, p); }
@@ -333,9 +338,6 @@ const mrPage = window.mrPage = (function () {
 		st.created++;
 		p.mrWait = { placeholders: false, started: false, feedback: !!p.mrFeedback, blocks: [], binds: [], sets: new Map() };
 		waiting.set(p, [this, p.mrWait]);
-		if (EARLY.test(sources(this, O.getAttachedShaders.call(this, p) || []))) {
-			if (st.warm) { start(this, p); } else { early.push([p, this]); }
-		}
 	};
 	H.getProgramParameter = function (p, q) {
 		const w = p.mrWait;
@@ -371,7 +373,6 @@ const mrPage = window.mrPage = (function () {
 		if (p && p.mrWait) {
 			waiting.delete(p);
 			background.delete(p);
-			early = early.filter((e) => e[0] !== p);
 			p.mrWait = null;
 			if (held === p) { held = null; }
 		}
@@ -442,6 +443,8 @@ const mrPage = window.mrPage = (function () {
 	const safe = (f) => (...a) => { try { return off ? 0 : f(...a); } catch (e) { giveUp(e); return 0; } };
 	st.background = safe(st.background);
 	st.pending = safe(st.pending);
+	st.sketch = safe(st.sketch);
+	st.left_out = safe(st.left_out);
 	for (const k of Object.keys(H)) {
 		const h = H[k];
 		P[k] = function (...a) {
@@ -497,7 +500,7 @@ function mrOneTab(start) {
 }
 </script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26304072,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":26394280,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const GAME_ARGS = new URLSearchParams(window.location.search).getAll('args').join(' ').split(/\s+/).filter(Boolean);
 if (GAME_ARGS.length > 0) {
