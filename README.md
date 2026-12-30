@@ -118,7 +118,8 @@ Click into the game to capture the mouse. Fullscreen is in the game's settings.
 
 ## Known roughness
 
-- This is an early test version. The game is tested in Microsoft Edge on Windows only, not in Chrome, Firefox or Safari.
+- This is an early test version. This version was tested in a Chromium browser on a Mac and on Linux, earlier
+  ones in Microsoft Edge on Windows. Firefox and Safari are not tested.
 - Loading takes a while on a laptop with integrated graphics, and longest on the first visit.
 - On such a laptop the flight may stay below 60 frames per second.
 - Closing the tab during a run loses what you did since the last star chart. Before the first star chart that is the whole
